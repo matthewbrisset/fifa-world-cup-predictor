@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA World Cup Match Predictor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚽ FIFA World Cup Match Predictor</h1>
+            <p class="subtitle">Powered by Neural Network Analysis</p>
+        </header>
+        
+        <main>
+            <section class="prediction-form-section">
+                <h2>Get Match Prediction</h2>
+                
+                <form id="predictionForm" class="prediction-form">
+                    <div class="form-group">
+                        <label for="homeTeam">Home Team:</label>
+                        <select id="homeTeam" name="homeTeam" required>
+                            <option value="">-- Select Home Team --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="awayTeam">Away Team:</label>
+                        <select id="awayTeam" name="awayTeam" required>
+                            <option value="">-- Select Away Team --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="matchDate">Match Date:</label>
+                        <input type="date" id="matchDate" name="matchDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="venue">Venue (Optional):</label>
+                        <input type="text" id="venue" name="venue" placeholder="e.g., France">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tournamentStage">Tournament Stage (Optional):</label>
+                        <select id="tournamentStage" name="tournamentStage">
+                            <option value="">-- Select Stage --</option>
+                            <option value="Group Stage">Group Stage</option>
+                            <option value="Round of 16">Round of 16</option>
+                            <option value="Quarterfinal">Quarterfinal</option>
+                            <option value="Semifinal">Semifinal</option>
+                            <option value="Final">Final</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn-predict">Get Prediction</button>
+                </form>
+            </section>
+            
+            <section id="resultsSection" class="results-section" style="display: none;">
+                <h2>Prediction Results</h2>
+                
+                <div class="match-header">
+                    <h3 id="matchTitle"></h3>
+                </div>
+                
+                <div class="results-grid">
+                    <div class="result-card odds-card">
+                        <h4>Win/Draw/Loss Odds</h4>
+                        <div class="odds-display">
+                            <div class="odd-item">
+                                <span class="team-name" id="homeTeamName"></span>
+                                <span class="odd-value" id="homeWinOdds"></span>
+                            </div>
+                            <div class="odd-item">
+                                <span class="team-name">Draw</span>
+                                <span class="odd-value" id="drawOdds"></span>
+                            </div>
+                            <div class="odd-item">
+                                <span class="team-name" id="awayTeamName"></span>
+                                <span class="odd-value" id="awayWinOdds"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-card goals-card">
+                        <h4>Predicted Goals</h4>
+                        <div class="goals-display">
+                            <div class="goal-item">
+                                <span class="team-name" id="homeTeamNameGoals"></span>
+                                <span class="goal-value" id="homeGoals"></span>
+                            </div>
+                            <div class="goal-separator">vs</div>
+                            <div class="goal-item">
+                                <span class="team-name" id="awayTeamNameGoals"></span>
+                                <span class="goal-value" id="awayGoals"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-card confidence-card">
+                        <h4>Model Confidence</h4>
+                        <div class="confidence-display">
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" id="confidenceFill"></div>
+                            </div>
+                            <span class="confidence-text" id="confidenceText"></span>
+                        </div>
+                        <p class="model-version" id="modelVersion"></p>
+                    </div>
+                </div>
+                
+                <div id="statisticsSection" class="statistics-section">
+                    <h4>Historical Statistics</h4>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <h5 id="h2hTitle"></h5>
+                            <div id="h2hStats"></div>
+                        </div>
+                        <div class="stat-item">
+                            <h5 id="homeFormTitle"></h5>
+                            <div id="homeFormStats"></div>
+                        </div>
+                        <div class="stat-item">
+                            <h5 id="awayFormTitle"></h5>
+                            <div id="awayFormStats"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Generating prediction...</p>
+            </div>
+            
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2026 FIFA World Cup Predictor | Powered by TensorFlow</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
