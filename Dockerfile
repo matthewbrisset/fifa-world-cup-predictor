@@ -15,7 +15,7 @@ ENV PATH=/root/.local/bin:$PATH
 # Copy app code
 COPY backend/ /app/backend/
 COPY frontend/ /app/frontend/
-COPY models/ /app/models/
+#COPY models/ /app/models/
 COPY data/ /app/data/
 
 # Environment

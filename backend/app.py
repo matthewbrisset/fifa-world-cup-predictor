@@ -18,12 +18,33 @@ The module also creates a default app instance for direct execution.
 
 import logging
 import os
+import time
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 
 from .config import get_config
 from .models import db
 from .routes import api_bp, web_bp
+
+
+def wait_for_db(app, max_retries=60):
+    """Wait for database to be ready with retries"""
+    from sqlalchemy import text
+    logger = logging.getLogger(__name__)
+    for attempt in range(max_retries):
+        try:
+            with app.app_context():
+                db.session.execute(text('SELECT 1'))
+                db.session.commit()
+            logger.info("Database connection successful")
+            return True
+        except Exception as e:
+            logger.warning(f"Database not ready (attempt {attempt + 1}/{max_retries}): {str(e)}")
+            if attempt < max_retries - 1:
+                time.sleep(1)
+            else:
+                logger.error(f"Failed to connect to database after {max_retries} attempts")
+    return False
 
 
 def create_app(config=None):
@@ -45,7 +66,7 @@ def create_app(config=None):
     Flask
         Configured Flask application instance ready for use
     """
-    app = Flask(__name__, template_folder='../frontend', static_folder='../frontend')
+    app = Flask(__name__, template_folder='../frontend', static_folder='../frontend', static_url_path='/')
     
     # Load configuration
     if config is None:
@@ -62,9 +83,13 @@ def create_app(config=None):
     # Set up logging
     setup_logging(app)
     
-    # Create database tables
+    # Wait for database and create tables
     with app.app_context():
-        db.create_all()
+        if wait_for_db(app):
+            db.create_all()
+        else:
+            logger = logging.getLogger(__name__)
+            logger.error("Failed to connect to database after retries")
     
     # Error handlers
     register_error_handlers(app)
@@ -99,7 +124,8 @@ def setup_logging(app):
     )
     
     logger = logging.getLogger(__name__)
-    logger.info(f"Flask app initialized in {app.env} mode")
+    env_mode = os.getenv('FLASK_ENV', 'production')
+    logger.info(f"Flask app initialized in {env_mode} mode")
 
 
 def register_error_handlers(app):
